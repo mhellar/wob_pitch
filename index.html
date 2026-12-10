@@ -557,6 +557,67 @@
   .tpl .kw { color: #ffffff; font-weight: 700; }
   .tpl .hi { color: var(--accent); font-weight: 700; }
   .tpl .cy { color: var(--secondary); font-weight: 600; }
+
+  /* Founder split layout (portrait pair + credentials) */
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    text-align: left;
+    margin-top: 14px;
+    align-items: stretch;
+  }
+  .founder-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+  }
+  .founder-photos figure {
+    margin: 0;
+    background: var(--surface);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .founder-photos img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    display: block;
+    margin: 0 0 8px;
+  }
+  .founder-photos figcaption {
+    font-family: var(--mono);
+    font-size: .29em;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1.35;
+  }
+  .founder-bio {
+    background: var(--surface);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .founder-bio ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .founder-bio li {
+    font-size: .42em;
+    color: var(--text-dim);
+    line-height: 1.48;
+    margin-bottom: 11px;
+  }
+  .founder-bio li b { color: var(--text); }
 </style>
 </head>
 <body>
@@ -569,7 +630,7 @@
   <h1><span class="grad">WOB</span><span class="led-dot"></span></h1>
   <p class="lead">One pocket-sized, <b>vibe-codeable</b> dubstep &amp; bass instrument — built on a <b>964-byte</b> DSP engine, forged through <b>hand-built studio prototypes</b>, and open for anyone to reprogram in plain English.</p>
   <div class="stats">
-    <div class="stat"><b>01 · WOB</b><span>ESP32-S3 + speaker + 8×8 LED wall + instant Wi-Fi UI</span></div>
+    <div class="stat"><b>01 · WOB</b><span>ESP32-S3 + speaker + 8×8 LED wall + 2-player Wi-Fi jam UI</span></div>
     <div class="stat"><b>VIBE-READY</b><span>In-box consumer guide + 1-file starter templates · unbrickable</span></div>
     <div class="stat"><b>~$9.80</b><span>Batch 1 SMT COGS · $99–$129 retail · 80%+ gross margin</span></div>
     <div class="stat"><b>14 DAYS</b><span>Bench-built prototypes → CNC-milled PCBs → live playable WOB</span></div>
@@ -679,9 +740,9 @@
     <span class="step">06 // The Product // Live Demo</span>
     <span class="title">Meet WOB — one pocket box, infinite instruments</span>
     <p>Everything from the journey distilled into <b>one focused product</b>: a hand-finished frosted acrylic cube (ESP32-S3 + speaker + 8×8 reactive LED wall) that boots playing immediately and broadcasts its own Wi-Fi AP.</p>
-    <p>Open <b>192.168.4.1</b> on any phone or iPad — zero app install — for a 2-finger XY morph pad, 8 punch-in FX, 6-channel mixer, and 4×16 drum sequencer synced to the bass.</p>
+    <p>Open <b>192.168.4.1</b> on <b>up to 2 phones or iPads simultaneously</b> (tested live on S3) — zero app install — for instant improv jams with a friend: one morphs the 2-finger bass pad while the other drops drums &amp; 8 punch-in FX in sync.</p>
     <div class="tags">
-      <span class="tag g">THE Flagship SKU</span>
+      <span class="tag g">2-Player Improv Jam</span>
       <span class="tag c">Zero-App Web UI</span>
       <span class="tag">Vibe-Code Ready</span>
     </div>
@@ -792,7 +853,7 @@ ws.send(<span class="hi">'W|n'</span>);             <span class="cm">// Generate
     <div class="tile active-tile">
       <img src="media/12_2026-10-15_poster.jpg" alt="WOB box and iPad on electronics workbench">
       <b style="color:var(--accent)">3. WOB (The Product)</b>
-      <span>The winning form factor: zero-screen frosted cube, reactive 8×8 LEDs, multiplayer iPad cockpit, &amp; vibe-codeable USB-C.</span>
+      <span>The winning form factor: zero-screen frosted cube, reactive 8×8 LEDs, 2-player Wi-Fi improv jam, &amp; vibe-codeable USB-C.</span>
     </div>
     <div class="tile">
       <img src="media/14_2026-10-24_poster.jpg" alt="ESP32-P4 4.3 inch multitouch prototype">
@@ -858,7 +919,7 @@ ws.send(<span class="hi">'W|n'</span>);             <span class="cm">// Generate
     <div class="card v">
       <h3>Why Creators &amp; Vibe-Coders Buy</h3>
       <ul>
-        <li><b>Two markets, one box:</b> Plays like a face-melting dubstep groovebox out of the box — and doubles as the easiest $99 AI-programmable hardware toy on the desk.</li>
+        <li><b>Social + solo, one box:</b> Jam solo or host an instant <b>2-player improv jam</b> on one cube (tested live on S3) — and remix it as a $99 AI-programmable hardware toy.</li>
         <li><b>Viral sharing loop:</b> Owners share 1-file AI prompts + custom 8×8 LED / synth sketches on TikTok, Reels, and GitHub — every remix sells more <b>WOB</b> units.</li>
         <li><b>Zero-friction funnel:</b> Free open-source WOB firmware + consumer vibe-code templates seed organic demand before Batch 1 ships.</li>
       </ul>
@@ -874,7 +935,38 @@ ws.send(<span class="hi">'W|n'</span>);             <span class="cm">// Generate
   </div>
 </section>
 
-<!-- SLIDE 14: CLOSING -->
+<!-- SLIDE 14: FOUNDER & SHENZHEN ROOTS -->
+<section>
+  <div class="kicker">13 // Founder · Track Record</div>
+  <h2>Mark Hellar — <span style="color:var(--accent)">studio craft, museums &amp; Shenzhen roots</span></h2>
+  <div class="founder-grid">
+    <div class="founder-photos">
+      <figure>
+        <img src="media/founder_maker_tour.jpg" alt="2017 China-US Maker Tour speaker banner featuring Mark Hellar">
+        <figcaption>2017 China–US Maker Tour · Speaker</figcaption>
+      </figure>
+      <figure>
+        <img src="media/shenzhen_seg_plaza.jpg" alt="SEG Plaza and SEG Electronics Market in Huaqiangbei, Shenzhen">
+        <figcaption>SEG Plaza · Huaqiangbei, Shenzhen</figcaption>
+      </figure>
+    </div>
+    <div class="founder-bio">
+      <ul>
+        <li><b>Founder, Hellar Studios LLC:</b> Hands-on hardware &amp; media technologist operating an in-house CNC, laser, and embedded electronics fab studio in San Francisco.</li>
+        <li><b>MoMA, SFMoMA &amp; Guggenheim:</b> Trusted technology consultant on new-media &amp; software-based artwork conservation initiatives.</li>
+        <li><b>Hardware Educator:</b> Taught <b>electronic engineering for artists</b> at <b>Gray Area</b> &amp; <b>Academy of Art University (SF)</b> — the exact teaching DNA behind WOB’s consumer vibe-coding guide.</li>
+        <li><b>Shenzhen Ecosystem:</b> Invited speaker on the <b>2017 China–US Maker Tour</b> at SEG Maker+ / Huaqiangbei, bringing firsthand supply-chain fluency to Batch 1 production.</li>
+      </ul>
+      <div class="tags" style="margin-top:8px">
+        <span class="tag g">Hellar Studios LLC</span>
+        <span class="tag c">MoMA · SFMoMA · Guggenheim</span>
+        <span class="tag">Shenzhen Supply Chain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: CLOSING -->
 <section style="text-align:left">
   <div class="kicker">Live Hardware Demo // Vibe-Code Ready</div>
   <h1><span class="grad">Let’s build WOB</span><span class="led-dot"></span></h1>
