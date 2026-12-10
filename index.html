@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOB — Pocket Bass Hardware Pitch</title>
+<title>WOB — Vibe-Codeable Pocket Bass Hardware Pitch</title>
 <link rel="stylesheet" href="reveal/dist/reset.css">
 <link rel="stylesheet" href="reveal/dist/reveal.css">
 <link rel="stylesheet" href="reveal/dist/theme/black.css">
@@ -204,6 +204,74 @@
     user-select: none;
   }
   #snd-pill.muted { color: var(--muted); border-color: #32344a; }
+
+  /* Vibe-code guide & template code styles */
+  .vibe-grid { display: grid; grid-template-columns: 0.92fr 1.25fr; gap: 18px; align-items: stretch; text-align: left; margin-top: 14px; }
+  .code-card {
+    background: #090a13;
+    border: 1px solid #2f2950;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .code-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .33em;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #221f38;
+  }
+  .code-hdr span.badge {
+    color: #081004;
+    background: var(--accent);
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: .06em;
+  }
+  .reveal pre.tpl {
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: .295em;
+    line-height: 1.42;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #dbe3ff;
+    white-space: pre;
+    overflow: hidden;
+  }
+  .tpl .cm { color: #7e85a6; }
+  .tpl .kw { color: #d39eff; font-weight: 700; }
+  .tpl .hi { color: var(--accent); font-weight: 700; }
+  .tpl .cy { color: var(--cyan); }
+  .vstep {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 13px;
+    margin-bottom: 9px;
+  }
+  .vstep b { font-size: .42em; color: var(--accent); display: block; margin-bottom: 2px; }
+  .vstep span { font-size: .36em; color: #cfd3e6; display: block; line-height: 1.35; }
+  .prompt-pill {
+    background: rgba(168,85,247,.12);
+    border: 1px solid rgba(168,85,247,.42);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: .35em;
+    color: #efe6ff;
+    line-height: 1.38;
+    margin-top: 8px;
+  }
 </style>
 </head>
 <body>
@@ -212,14 +280,14 @@
 
 <!-- SLIDE 1: HERO -->
 <section>
-  <div class="kicker">Hardware Seed Pitch</div>
+  <div class="kicker">Single-SKU Hardware Seed Pitch · Vibe-Code Friendly</div>
   <h1><span class="grad">WOB</span></h1>
-  <p class="lead">A pocket-sized dubstep &amp; bass instrument — built on a <b>964-byte</b> fixed-point DSP engine and validated across <b>5 working hardware form factors</b> in 14 days.</p>
+  <p class="lead">One pocket-sized, <b>vibe-codeable</b> dubstep &amp; bass instrument — built on a <b>964-byte</b> DSP engine, forged through <b>hand-built studio prototypes</b>, and open for anyone to reprogram in plain English.</p>
   <div class="stats">
-    <div class="stat"><b>964 B</b><span>Complete 3-voice DSP state · 44.1 kHz · zero external DSP chips</span></div>
-    <div class="stat"><b>5 Devices</b><span>Running real-time from $2.50 MCUs to 4.3&quot; touchscreens</span></div>
-    <div class="stat"><b>~$11 COGS</b><span>Small-batch SMT target · $129–$149 retail · 75%+ gross margin</span></div>
-    <div class="stat"><b>14 Days</b><span>Idea → open-source release → custom milled PCB &amp; live demo</span></div>
+    <div class="stat"><b>1 Product</b><span><b>WOB</b> · ESP32-S3 + speaker + 8×8 LED wall + instant Wi-Fi UI</span></div>
+    <div class="stat"><b>Vibe-Code Ready</b><span>In-box consumer guide + 1-file starter templates · unbrickable</span></div>
+    <div class="stat"><b>~$10 COGS</b><span>Single-SKU SMT target · $99–$129 retail · 80%+ gross margin</span></div>
+    <div class="stat"><b>14 Days</b><span>Bench-built prototypes → CNC-milled PCBs → live playable WOB</span></div>
   </div>
   <p class="hint">Mark Hellar · Hellar Studios · @mhellar &nbsp;|&nbsp; Arrow keys to navigate · Press M for audio</p>
 </section>
@@ -229,22 +297,22 @@
   <img src="media/studio.jpg" alt="Hellar Studios fab lab: CNC mill, fiber and CO2 lasers, electronics bench">
   <div class="cap">
     <span class="step">01 · The Opportunity</span>
-    <span class="title">Pocket synths exploded. Heavy bass got left behind.</span>
-    <p>Creators love tactile sub-$200 instruments (Pocket Operators, Volcas, Woovebox) — yet modern dubstep, riddim, and neuro bass still requires a laptop and $200 VST plugins.</p>
-    <p><b>Our edge:</b> AI-assisted C DSP + KiCad layout + in-house CNC milling and laser fabrication compress a 9-month hardware R&amp;D cycle into a single weekend.</p>
+    <span class="title">Pocket synths exploded. Vibe-codeable bass hardware didn’t exist.</span>
+    <p>Creators love tactile sub-$150 instruments — yet heavy bass still lives inside laptop VSTs, and nearly every hardware synth ships as a locked black box you can’t reshape.</p>
+    <p><b>Our edge:</b> In-house craft — precision CNC-milled boards, hand-assembled prototypes, AI-assisted C DSP, and laser fabrication compressed 9 months of R&amp;D into <b>one focused product: WOB</b>.</p>
     <div class="tags">
-      <span class="tag g">In-House CNC &amp; Laser</span>
+      <span class="tag g">Hand-Built &amp; CNC-Milled</span>
+      <span class="tag c">Vibe-Code Friendly</span>
       <span class="tag">Zero-Cloud Hardware</span>
-      <span class="tag">Creator-Direct GTM</span>
     </div>
   </div>
 </section>
 
 <!-- SLIDE 3: THE ENGINE (MOAT) -->
 <section>
-  <div class="kicker">02 · Core Technology</div>
+  <div class="kicker">02 · Core Technology Inside WOB</div>
   <h2>Studio-grade bass DSP in <span style="color:var(--accent)">964 bytes</span></h2>
-  <p class="lead" style="margin-top:.2em;font-size:.52em">Pure integer fixed-point C11 (zero floats, zero heap allocations). Runs cleanly at 44.1 kHz on $2–$4 microcontrollers with headroom left for drums, Wi-Fi, and 30 fps displays.</p>
+  <p class="lead" style="margin-top:.2em;font-size:.52em">Pure integer fixed-point C11 (zero floats, zero heap allocations). Powers <b>WOB</b> cleanly at 44.1 kHz on a $2.50 ESP32-S3 with headroom left for drums, 30 fps LEDs, Wi-Fi AP, and consumer vibe-code apps.</p>
   <div class="grid3">
     <div class="card">
       <h3>WOBBLE</h3>
@@ -273,176 +341,262 @@
 <section class="media">
   <video data-autoplay loop muted playsinline preload="metadata" poster="media/pocketamp_wob_poster.jpg" src="media/pocketamp_wob.mp4"></video>
   <div class="cap">
-    <span class="step">03 · Journey — Step 1 · Software Validation</span>
-    <span class="title">Shipped first on a $40 off-the-shelf amp</span>
-    <p>Before milling a single board, we forked open-source Pendel firmware onto the M-VAVE Pocket AMP — adding WOB, a 7-second scratch &amp; grain looper, 36 punch-in FX, 2-in/2-out USB Audio, and MIDI control.</p>
-    <p>Samples straight from YouTube or a DAW over USB audio and plays live from a KORG nanoKONTROL2. Open-sourced on GitHub with a Chrome/Edge Web Installer to seed demand immediately.</p>
+    <span class="step">03 · The Journey — Chapter 1 · DSP Proof</span>
+    <span class="title">Proved the engine first on a $40 off-the-shelf amp</span>
+    <p>Before building our own hardware, we validated the WOB sound engine by forking open-source Pendel firmware onto the M-VAVE Pocket AMP — adding a 7-second scratch &amp; grain looper, 36 punch-in FX, and 2-in/2-out USB Audio.</p>
+    <p>Open-sourced on GitHub with a Chrome/Edge Web Installer so players could test the exact bass engine powering <b>WOB</b> before hardware even launched.</p>
     <div class="tags">
-      <span class="tag g">2-in / 2-out USB Audio</span>
+      <span class="tag g">Journey · DSP Validation</span>
       <span class="tag">Web MIDI Installer</span>
       <span class="tag">Open-Source Funnel</span>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 5: JOURNEY 2 - ROTOR // WOB -->
+<!-- SLIDE 5: JOURNEY 2 - ROTOR -->
 <section class="media">
   <video data-autoplay loop muted playsinline preload="metadata" poster="media/rotor_wob_poster.jpg" src="media/rotor_wob.mp4"></video>
   <div class="cap">
-    <span class="step">04 · Journey — Step 2 · Tactile Hardware</span>
-    <span class="title">ROTOR // WOB: physical flywheel + live slicer</span>
-    <p>Next we milled a custom copper PCB pairing an ESP32-S3 color display, PCM5102A stereo DAC, 4×4 keypad, and a laser-cut acrylic flywheel encoder.</p>
-    <p>Grabbing 1–2 bars of live audio turns the flywheel into a tactile vinyl scrub &amp; micro-grain instrument, with full-duplex USB Audio 2.0 straight into any DAW.</p>
+    <span class="step">04 · The Journey — Chapter 2 · Studio Craft Hardware</span>
+    <span class="title">ROTOR prototype: CNC-milled copper &amp; hand-built tactile hardware</span>
+    <p>Next on the journey to <b>WOB</b>, we CNC-milled a custom copper PCB and <b>hand-assembled</b> an ESP32-S3 display, PCM5102A DAC, 4×4 keypad, and a laser-cut acrylic flywheel encoder.</p>
+    <p>Building this taught us the key product insight: physical encoders add BOM cost and friction — offloading the cockpit to any phone or iPad unlocks far more power at a fraction of the cost.</p>
     <div class="tags">
-      <span class="tag c">Custom Milled PCB</span>
-      <span class="tag">Full-Duplex USB Audio 2.0</span>
-      <span class="tag">12-Pad Live Slicer</span>
+      <span class="tag c">Precision-Milled &amp; Hand-Built</span>
+      <span class="tag">Full-Duplex USB Audio</span>
+      <span class="tag">Key Product Insight</span>
     </div>
   </div>
 </section>
 
 <!-- SLIDE 6: EMBEDDED UI DEPTH -->
 <section>
-  <div class="kicker">05 · Embedded UX</div>
-  <h2>Instrument-grade interfaces on tiny screens</h2>
+  <div class="kicker">05 · The Journey — Chapter 3 · Interface R&amp;D</div>
+  <h2>What tiny screens taught us before building <span style="color:var(--accent)">WOB</span></h2>
   <div class="dual">
     <div class="shot">
-      <img class="fit" src="media/rotor_ui.png" alt="ROTOR WOB 4-screen embedded UI: WOB dial, Tape Slicer, Punch FX, Menu">
-      <b>ROTOR // WOB · 320×170 TFT Cockpit</b>
-      <span>Live 12-tooth rotor dial, phosphor oscilloscope, 12-pad transient tape slicer, and instant hold-key FX menu — 60 fps zero-flicker.</span>
+      <img class="fit" src="media/rotor_ui.png" alt="ROTOR 4-screen embedded UI: WOB dial, Tape Slicer, Punch FX, Menu">
+      <b>ROTOR · 320×170 TFT Lab Prototype</b>
+      <span>60 fps zero-flicker rotor dial, phosphor oscilloscope, and instant hold-key FX — proved the performance ergonomics we brought to WOB’s web cockpit.</span>
     </div>
     <div class="shot">
       <img class="fit" src="media/pocketamp_ui.png" alt="Pocket AMP custom UI screens">
-      <b>Pocket AMP · Multi-Theme Embedded OS</b>
-      <span>Live tape waveform, chain visualizer, 36 punch-in FX banks, and tempo-locked meters running inside 214 KB of flash.</span>
+      <b>Pocket AMP · Multi-Theme Firmware Lab</b>
+      <span>Live waveform, chain visualizer, and 36 punch-in FX in 214 KB — distilled into zero-menu muscle memory for WOB.</span>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 7: JOURNEY 3 - HERO LIVE DEMO (CORE // WOB S3 + IPAD) -->
+<!-- SLIDE 7: THE PRODUCT - WOB HERO LIVE DEMO -->
 <section class="media">
   <video data-autoplay loop muted playsinline preload="metadata" poster="media/core_wob_hero_poster.jpg" src="media/core_wob_hero.mp4"></video>
   <div class="cap">
-    <span class="step">06 · Journey — Step 3 · Live Demo</span>
-    <span class="title">CORE // WOB: pocket box + instant iPad cockpit</span>
-    <p>A self-contained frosted acrylic box (ESP32-S3 + speaker + 8×8 reactive LED matrix) that boots playing immediately and broadcasts its own Wi-Fi AP.</p>
-    <p>Open <b>192.168.4.1</b> on any iPad or phone — zero app install — for a 2-finger XY morph pad, 8 punch-in FX, 6-channel mixer, and 4×16 PCM drum machine synced to the bass.</p>
+    <span class="step">06 · The Product · Live Demo</span>
+    <span class="title">Meet WOB — one pocket box, infinite instruments</span>
+    <p>Everything from the journey distilled into <b>one focused product</b>: a hand-finished frosted acrylic cube (ESP32-S3 + speaker + 8×8 reactive LED wall) that boots playing immediately and broadcasts its own Wi-Fi AP.</p>
+    <p>Open <b>192.168.4.1</b> on any phone or iPad — zero app install — for a 2-finger XY morph pad, 8 punch-in FX, 6-channel mixer, and 4×16 drum sequencer synced to the bass.</p>
     <div class="tags">
-      <span class="tag g">Zero-App Web UI</span>
-      <span class="tag c">44.1 kHz Synth + Drums</span>
-      <span class="tag">60 ms Page Load</span>
+      <span class="tag g">THE Flagship SKU</span>
+      <span class="tag c">Zero-App Web UI</span>
+      <span class="tag">Vibe-Code Ready</span>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 8: ONE ENGINE, 5 FORM FACTORS -->
+<!-- SLIDE 8: VIBE-CODE FRIENDLY HARDWARE (THE MEAT) -->
 <section>
-  <div class="kicker">07 · Platform Leverage</div>
-  <h2>Write DSP once. Ship an entire product line.</h2>
+  <div class="kicker">07 · The Consumer Superpower</div>
+  <h2>Built to be <span style="color:var(--accent)">Vibe-Code Friendly</span> out of the box</h2>
+  <p class="lead" style="margin-top:.15em;font-size:.5em">Most music hardware dies with the firmware it shipped on. <b>WOB</b> ships with a <b>Consumer Vibe-Coding Guide &amp; drop-in templates</b> so anyone — even non-coders — can reshape the sound, LEDs, or phone UI in plain English using Claude, ChatGPT, Cursor, or Antigravity.</p>
+  <div class="grid3">
+    <div class="card">
+      <h3>Level 1 · Prompt a Custom Deck</h3>
+      <p><b>Zero flashing required.</b> Join WOB’s Wi-Fi AP, paste our 1-file HTML template into any AI, and prompt a custom iPad/phone performance UI over live WebSocket (<code>ws://192.168.4.1:81</code>).</p>
+    </div>
+    <div class="card c">
+      <h3>Level 2 · Prompt New Hardware Apps</h3>
+      <p><b>1-file ESP32-S3 starter.</b> Audio DMA (<code>GPIO 8/9/10</code>) &amp; 8×8 LED SPI (<code>GPIO 4</code>) are pre-wired. Ask your AI for an Acid 303, Dub Siren, Aurora Drone, or Pomodoro Synth — flash over USB-C.</p>
+    </div>
+    <div class="card v">
+      <h3>Level 3 · Impossible to Brick</h3>
+      <p><b>Consumer safety net.</b> Hold BOOT + USB-C to restore stock <b>WOB</b> firmware in 10 seconds from Chrome Web Serial. Fearless experimentation turns buyers into creators.</p>
+    </div>
+  </div>
+  <div class="flow">
+    <span>1. Plug USB-C or Join WOB Wi-Fi</span><i>→</i>
+    <span class="hi">2. Paste Starter Template + Hardware Spec</span><i>→</i>
+    <span class="hi">3. Prompt Your Vibe in Plain English</span><i>→</i>
+    <span>4. Play or Flash in 1 Click</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: CONSUMER VIBE-CODE GUIDE + DROP-IN TEMPLATE CODE -->
+<section>
+  <div class="kicker">08 · In-Box Consumer Guide &amp; Template Code</div>
+  <h2>Copy, prompt, flash — <span style="color:var(--cyan)">ships with every WOB</span></h2>
+  <div class="vibe-grid">
+    <div>
+      <div class="vstep">
+        <b>1. Hardware Pins Pre-Wired (Zero Guesswork)</b>
+        <span>ESP32-S3 SuperMini · MAX98357A I2S (<code>BCLK=8, DIN=9, LRC=10</code>) · 8×8 WS2812B LEDs (<code>GPIO 4</code> SPI2 DMA) · Wi-Fi AP <code>192.168.4.1</code>.</span>
+      </div>
+      <div class="vstep">
+        <b>2. Two Drop-In Consumer Templates Included</b>
+        <span><code>wob_starter.ino</code> (full 44.1 kHz synth + LED + web UI boilerplate) &amp; <code>wob_deck.html</code> (zero-flash live Wi-Fi controller).</span>
+      </div>
+      <div class="vstep">
+        <b>3. Ready-to-Paste Consumer Vibe Prompts</b>
+        <div class="prompt-pill">“Turn <b>wob_starter.ino</b> into a 16-step TB-303 acid bassline with green Matrix-rain LEDs and a phone step sequencer at 192.168.4.1.”</div>
+        <div class="prompt-pill">“Upgrade <b>wob_deck.html</b> into a tilt-controlled cyberpunk DJ pad with 8 Punch-In FX and tap tempo.”</div>
+      </div>
+      <div class="vstep" style="margin-bottom:0">
+        <b>4. 1-Click Factory Restore</b>
+        <span>Chrome Web Serial restores stock <b>WOB</b> firmware anytime — zero risk for first-time tinkerers.</span>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-hdr">
+        <span>wob_starter.ino · Drop Into Claude / ChatGPT / Cursor</span>
+        <span class="badge">PRE-TUNED 44.1 kHz</span>
+      </div>
+<pre class="tpl"><span class="cm">// WOB pins locked — AI never breaks audio DMA or LED timing</span>
+<span class="kw">#define</span> FASTLED_ESP32_USE_CLOCKLESS_SPI
+<span class="kw">#define</span> <span class="cy">AMP_BCLK</span> 8   <span class="kw">#define</span> <span class="cy">AMP_DIN</span> 9   <span class="kw">#define</span> <span class="cy">AMP_LRC</span> 10   <span class="kw">#define</span> <span class="cy">PIN_LED</span> 4
+
+<span class="cm">// === VIBE CODE ZONE 1: SOUND ENGINE (44.1 kHz on Core 1) ===</span>
+<span class="kw">static inline</span> int16_t <span class="hi">renderSample</span>() {
+  phLfo += gWobRate / 44100.0f;
+  <span class="kw">float</span> lfo = 0.5f + 0.5f * sinf(phLfo * 6.28318f);
+  <span class="kw">float</span> saw = 2.0f * phOsc - 1.0f, sub = sinf(phSub * 6.28318f);
+  lp += (0.03f + gCutoff * lfo * 0.45f) * (saw - lp);
+  <span class="kw">return</span> (int16_t)(constrain((tanhf(lp*2.8f)*0.65f + sub*0.35f)*gVolume, -.98f, .98f) * 32000);
+}
+
+<span class="cm">// === VIBE CODE ZONE 2: 8x8 LED WALL (30 fps SPI2 DMA) ===</span>
+<span class="kw">static void</span> <span class="hi">drawLeds</span>(uint32_t ms) {
+  <span class="kw">for</span> (int y=0; y&lt;8; y++) <span class="kw">for</span> (int x=0; x&lt;8; x++)
+    leds[y*8+x] = (gMeter*8.5f &gt; 7-y) ? CHSV((ms/25)+x*14, 240, 220) : CRGB(4,2,10);
+  FastLED.show();
+}
+
+<span class="cm">// === LEVEL 1 ZERO-FLASH LIVE WEB SOCKET API (stock WOB) ===</span>
+<span class="kw">const</span> ws = <span class="kw">new</span> WebSocket(<span class="cy">'ws://192.168.4.1:81/'</span>);
+ws.send(<span class="hi">'W|x|24000|18000'</span>); <span class="cm">// Morph Cutoff + Growl live</span>
+ws.send(<span class="hi">'W|d|1'</span>);           <span class="cm">// Hold DIVE -12 sub drop (W|d|0 releases)</span>
+ws.send(<span class="hi">'W|n'</span>);             <span class="cm">// Generate new riff · 'Z' rolls Drum DICE</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: THE HARDWARE JOURNEY THAT LED TO WOB -->
+<section>
+  <div class="kicker">09 · The Hardware Journey</div>
+  <h2>4 studio-built &amp; precision-milled milestones → <span style="color:var(--accent)">1 focused product</span></h2>
   <div class="quad">
     <div class="tile">
-      <img src="media/esp32_s3_board.jpg" alt="ESP32-S3 SuperMini with MAX98357A I2S amp, OLED, and speaker on milled copper PCB">
-      <b>$2.50 ESP32-S3 Core</b>
-      <span>ESP32-S3 SuperMini + MAX98357A I2S amp runs full WOB + PCM drums + 8 FX + Wi-Fi AP + LED DMA.</span>
+      <img src="media/esp32_s3_board.jpg" alt="Hand-built ESP32-S3 SuperMini with MAX98357A I2S amp, OLED, and speaker on milled copper PCB">
+      <b>1. Hand-Built S3 Core</b>
+      <span>Proved a $2.50 ESP32-S3 SuperMini + MAX98357A precision-assembled on milled copper runs WOB + drums + Wi-Fi + LED DMA.</span>
     </div>
     <div class="tile">
       <img src="media/pocket_acrylic.jpg" alt="Laser-cut clear acrylic pocket synth enclosure with ESP32-S3, OLED, and built-in speaker">
-      <b>Pocket Acrylic Form</b>
-      <span>In-house laser-cut enclosures with built-in speaker, OLED, rotary control, and tactile keypad.</span>
+      <b>2. Laser-Cut Enclosure Study</b>
+      <span>Tested pocket ergonomics, speaker acoustics, and stacked acrylic walls cut in-house before simplifying the face.</span>
     </div>
-    <div class="tile">
-      <img src="media/12_2026-10-15_poster.jpg" alt="CORE box and iPad on electronics workbench">
-      <b>CORE Wi-Fi Box</b>
-      <span>Multiplayer Wi-Fi groovebox — up to 4 phones or iPads jamming on one hardware speaker.</span>
+    <div class="tile" style="border-color:var(--accent)">
+      <img src="media/12_2026-10-15_poster.jpg" alt="WOB box and iPad on electronics workbench">
+      <b style="color:var(--accent)">3. WOB (The Product)</b>
+      <span>The winning form factor: zero-screen frosted cube, reactive 8×8 LEDs, multiplayer iPad cockpit, &amp; vibe-codeable USB-C.</span>
     </div>
     <div class="tile">
       <img src="media/14_2026-10-24_poster.jpg" alt="ESP32-P4 4.3 inch multitouch prototype">
-      <b>Flagship Touch (P4)</b>
-      <span>True stereo 44.1 kHz WOB + stereo FDN reverb on an ESP32-P4 4.3&quot; multitouch slab.</span>
+      <b>4. Future Horizon (P4 Lab)</b>
+      <span>Engine portability already proven up to stereo 4.3&quot; multitouch — while we stay laser-focused on shipping <b>WOB</b> first.</span>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 9: BENCH TO PRODUCTION PCB -->
+<!-- SLIDE 11: BENCH TO PRODUCTION PCB -->
 <section>
-  <div class="kicker">08 · Design for Manufacturing</div>
-  <h2>Bench mockup to production-ready PCB in 48 hours</h2>
+  <div class="kicker">10 · Design for Manufacturing</div>
+  <h2>Bench-crafted prototype to production PCB in 48 hours</h2>
   <div class="dual">
     <div class="shot">
-      <img class="fit" src="media/pcb_bottom.png" alt="Single-sided B.Cu copper trace routing of s3_mx_rotor with zero wire jumpers">
-      <b>Single-Sided Copper Routing · 0 Jumpers</b>
-      <span>98 × 66 mm pocket footprint: ESP32-S3, stereo PCM5102A DAC, OLED, dual EC11 push-encoders, 5 tact keys, and LiPo power header.</span>
+      <img class="fit" src="media/pcb_bottom.png" alt="Single-sided B.Cu copper trace routing with zero wire jumpers">
+      <b>In-House Copper Milling · 0 Wire Jumpers</b>
+      <span>Every revision goes from schematic → CNC-milled copper → hand-built &amp; bench-tested the same afternoon before we spend a dime on factory runs.</span>
     </div>
     <div class="shot">
-      <img class="fit" src="media/pcb_angled.png" alt="KiCad 3D render of routed s3_mx_rotor PCB">
-      <b>Production-Ready PCB · ERC 0 / DRC 0</b>
-      <span>Milled in-house via G-code today — drop-in ready for 2-layer turnkey SMT assembly at JLCPCB / PCBWay.</span>
+      <img class="fit" src="media/pcb_angled.png" alt="KiCad 3D render of routed production-ready PCB">
+      <b>Turnkey SMT Ready · ERC 0 / DRC 0</b>
+      <span>Our in-house KiCad workflow drops straight into 2-layer turnkey SMT at JLCPCB / PCBWay — and <b>WOB</b> has even fewer parts than our earlier knobbed lab boards.</span>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 10: UNIT ECONOMICS & BOM -->
+<!-- SLIDE 12: UNIT ECONOMICS & BOM (WOB SINGLE SKU) -->
 <section>
-  <div class="kicker">09 · Unit Economics</div>
-  <h2>High-margin pocket hardware — zero cloud burn</h2>
+  <div class="kicker">11 · Unit Economics · Single SKU</div>
+  <h2>High-margin <span style="color:var(--accent)">WOB</span> hardware — zero cloud burn</h2>
   <table class="bom">
     <thead>
       <tr>
-        <th>Subsystem (WOB Standalone Pocket Synth)</th>
-        <th class="num">Proto (10 u)</th>
+        <th>Subsystem (WOB — Single Flagship Product)</th>
+        <th class="num">Studio Batch (10 u)</th>
         <th class="num">Batch 1 (500 u)</th>
         <th class="num">Scale (5,000 u)</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>ESP32-S3 MCU + 4 MB Flash / 2 MB PSRAM</td><td class="num">$3.20</td><td class="num">$2.35</td><td class="num">$1.75</td></tr>
-      <tr><td>PCM5102A Stereo DAC + 3.5 mm Jack + Passives</td><td class="num">$2.10</td><td class="num">$1.15</td><td class="num">$0.75</td></tr>
-      <tr><td>0.96&quot; / 1.3&quot; OLED + 2× EC11 Encoders + 5 Tact Keys + Knobs</td><td class="num">$5.40</td><td class="num">$2.90</td><td class="num">$1.95</td></tr>
-      <tr><td>LiPo Battery + USB-C Power/Charge + 2-Layer SMT Assembly</td><td class="num">$4.30</td><td class="num">$2.60</td><td class="num">$1.85</td></tr>
-      <tr><td>Laser/Injection Enclosure + Packaging + QA</td><td class="num">$3.50</td><td class="num">$2.20</td><td class="num">$1.50</td></tr>
-      <tr class="tot"><td>Landed Unit COGS</td><td class="num">$18.50</td><td class="num">$11.20</td><td class="num">$7.80</td></tr>
+      <tr><td>ESP32-S3 MCU + 4 MB Flash / 2 MB PSRAM + USB-C</td><td class="num">$3.20</td><td class="num">$2.35</td><td class="num">$1.75</td></tr>
+      <tr><td>MAX98357A Class-D I2S Amp + 4Ω Speaker + Passives</td><td class="num">$2.60</td><td class="num">$1.55</td><td class="num">$1.05</td></tr>
+      <tr><td>8×8 WS2812B RGB LED Matrix (64 Addressable LEDs)</td><td class="num">$2.90</td><td class="num">$1.65</td><td class="num">$1.10</td></tr>
+      <tr><td>LiPo Battery + Charge/Power Path + 2-Layer SMT PCB</td><td class="num">$4.10</td><td class="num">$2.35</td><td class="num">$1.65</td></tr>
+      <tr><td>Frosted Acrylic / Molded Cube + Vibe-Code Quickstart Card</td><td class="num">$3.20</td><td class="num">$1.90</td><td class="num">$1.35</td></tr>
+      <tr class="tot"><td>Landed Unit COGS (WOB)</td><td class="num">$16.00</td><td class="num">$9.80</td><td class="num">$6.90</td></tr>
     </tbody>
   </table>
   <div class="stats" style="margin-top:20px">
-    <div class="stat"><b>$129–$149</b><span>Direct-to-creator retail price point</span></div>
-    <div class="stat"><b>78–85%</b><span>Hardware gross margin at 500–5k units</span></div>
-    <div class="stat"><b>$0 / mo</b><span>Zero server costs · browser Web MIDI/Wi-Fi updates</span></div>
-    <div class="stat"><b>&lt; 250 u</b><span>Units needed to break even on Batch 1 tooling</span></div>
+    <div class="stat"><b>$99–$129</b><span>Accessible direct-to-creator retail price point</span></div>
+    <div class="stat"><b>80–86%</b><span>Single-SKU hardware gross margin at 500–5k units</span></div>
+    <div class="stat"><b>$0 / mo</b><span>Zero cloud costs · local Wi-Fi AP &amp; browser flash</span></div>
+    <div class="stat"><b>&lt; 200 u</b><span>Units needed to break even on Batch 1 tooling</span></div>
   </div>
 </section>
 
-<!-- SLIDE 11: TRACTION & ROADMAP -->
+<!-- SLIDE 13: TRACTION & ROADMAP -->
 <section>
-  <div class="kicker">10 · Go-To-Market &amp; Roadmap</div>
-  <h2>Open-source demand engine → hardware drops</h2>
+  <div class="kicker">12 · Go-To-Market &amp; Roadmap</div>
+  <h2>Vibe-code community flywheel → <span style="color:var(--accent)">WOB</span> drops</h2>
   <div class="grid2">
     <div class="card v">
-      <h3>Why Creators Convert</h3>
+      <h3>Why Creators &amp; Vibe-Coders Buy</h3>
       <ul>
-        <li><b>Zero-friction proof:</b> Free open-source firmware + browser installer lets thousands try WOB on a $40 amp before buying dedicated hardware.</li>
-        <li><b>Organic video loop:</b> High-contrast LED visuals + unmistakable dubstep bass tones drive native Reels / TikTok / YouTube discovery.</li>
-        <li><b>Hackable platform:</b> Open C DSP engine invites community voices, FX packs, and MIDI controller maps.</li>
+        <li><b>Two markets, one box:</b> Plays like a face-melting dubstep groovebox out of the box — and doubles as the easiest $99 AI-programmable hardware toy on the desk.</li>
+        <li><b>Viral sharing loop:</b> Owners share 1-file AI prompts + custom 8×8 LED / synth sketches on TikTok, Reels, and GitHub — every remix sells more <b>WOB</b> units.</li>
+        <li><b>Zero-friction funnel:</b> Free open-source WOB firmware + consumer vibe-code templates seed organic demand before Batch 1 ships.</li>
       </ul>
     </div>
     <div class="card">
-      <h3>6-Month Execution Plan</h3>
+      <h3>6-Month Single-SKU Execution Plan</h3>
       <ul>
-        <li><b>Months 1–2 · Pilot Run:</b> 50-unit SMT pilot of <code>s3_mx_rotor</code> + injection/CNC enclosure + FCC pre-scan.</li>
-        <li><b>Months 3–4 · Launch:</b> Creator seed units (20 producers/DJs) + direct pre-order / Kickstarter drop.</li>
-        <li><b>Months 5–6 · Batch 1:</b> 500–1,000 unit fulfillment + specialty synth retail (Perfect Circuit, Patchwerks, Control Voltage).</li>
+        <li><b>Months 1–2 · Pilot Run:</b> 50-unit turnkey SMT pilot of <b>WOB</b> + frosted enclosure tooling + Chrome Web Serial flasher &amp; factory restore.</li>
+        <li><b>Months 3–4 · Creator Drop:</b> Seed 25 producers &amp; vibe-coders with <b>WOB</b> + prompt kit → direct pre-order / Kickstarter launch.</li>
+        <li><b>Months 5–6 · Batch 1:</b> 500–1,000 unit fulfillment + specialty synth &amp; maker retail (Perfect Circuit, Adafruit, Patchwerks).</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- SLIDE 12: CLOSING -->
+<!-- SLIDE 14: CLOSING -->
 <section>
-  <div class="kicker">Live Hardware Demo</div>
+  <div class="kicker">Live Hardware Demo · Vibe-Code Ready</div>
   <h1><span class="grad">Let’s build WOB.</span></h1>
-  <p class="lead">Seeking hardware accelerator / pre-seed partners for Pilot Run SMT, enclosure tooling, and Batch 1 inventory.</p>
-  <div class="grid3" style="margin-top:28px">
+  <p class="lead">One focused, vibe-codeable pocket instrument. Seeking hardware accelerator / pre-seed partners for Pilot Run SMT, enclosure tooling, and Batch 1 inventory.</p>
+  <div class="grid3" style="margin-top:26px">
     <div class="card">
-      <h3>Open Firmware</h3>
+      <h3>Open Firmware &amp; Templates</h3>
       <p>github.com/mhellar/<br><b>wobblelooperpocketamp</b></p>
     </div>
     <div class="card v">
@@ -451,7 +605,7 @@
     </div>
     <div class="card c">
       <h3>Live on the Table</h3>
-      <p>Play <b>CORE // WOB</b>, <b>ROTOR // WOB</b>, and <b>Pocket AMP</b> right now.</p>
+      <p>Play <b>WOB</b> + hold our studio-crafted journey prototypes right now.</p>
     </div>
   </div>
 </section>
